@@ -1,0 +1,66 @@
+<section class="hero">
+  <div class="container">
+    <div class="content">
+      <h1>Leave legacy behind.<br><span class="red">Build on Lakebase.</span></h1>
+      <p class="subtitle">Serverless Postgres for AI agents and apps</p>
+      <div class="buttons">
+        <button class="btn-primary">Explore the product</button>
+        <button class="btn-secondary">See demo</button>
+      </div>
+    </div>
+    <div class="dashboard">
+      <div class="sidebar">
+        <div class="project">AUTOSCALING PROJECT</div>
+        <div class="nav-item active">Dashboard</div>
+        <div class="nav-item">Branches</div>
+        <div class="nav-item">Settings</div>
+        <div class="branch-section"><div class="label">BRANCH</div><div class="branch-badge">+</div></div>
+        <div class="nav-item">Overview</div>
+        <div class="nav-item">Monitoring</div>
+        <div class="nav-item">SQL Editor</div>
+        <div class="nav-item">Tables</div>
+        <div class="nav-item">Backup & Restore</div>
+      </div>
+      <div class="main">
+        <div class="header">
+          <div class="brand">
+            <svg width="24" height="24" viewBox="0 0 32 32">
+              <rect x="2" y="2" width="12" height="12" fill="#FF3621" rx="2"/>
+              <rect x="18" y="2" width="12" height="12" fill="#FF3621" rx="2"/>
+              <rect x="2" y="18" width="12" height="12" fill="#FF3621" rx="2"/>
+              <rect x="18" y="18" width="12" height="12" fill="#FF3621" rx="2"/>
+            </svg>tronixware
+          </div>
+          <span class="badge">Lakebase</span>
+        </div>
+        <h2>Project Dashboard</h2>
+        <div class="monitoring">
+          <strong>Monitoring</strong>
+          <div class="controls">
+            <div class="control"><label>Branch</label><select><option>production</option></select></div>
+            <div class="control"><label>Compute</label><select><option>Default</option></select></div>
+            <span class="tag">Primary</span>
+            <span class="tag active">● Active</span>
+          </div>
+        </div>
+        <div class="chart">
+          <div class="date">{{ formatTime() }}</div>
+          <div class="stats">
+            <div>— CPU Usage <strong>{{ cpuUsage }}%</strong></div>
+            <div>... RAM usage <strong>{{ ramUsage }} GB</strong></div>
+          </div>
+          <svg viewBox="0 0 400 100">
+            <polyline [attr.points]="getChartPath()" fill="none" stroke="#1E88E5" stroke-width="2" class="chart-line"/>
+            <path [attr.d]="getChartFillPath()" fill="url(#grad)" opacity="0.3" class="chart-fill"/>
+            <defs><linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#1E88E5;stop-opacity:1"/>
+              <stop offset="100%" style="stop-color:#1E88E5;stop-opacity:0"/>
+            </linearGradient></defs>
+          </svg>
+        </div>
+        <div class="footer"><span>1 Branch</span><span>Project Settings</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="clients"><div class="logos"><div class="logo" *ngFor="let client of clients">{{ client }}</div></div></section>
